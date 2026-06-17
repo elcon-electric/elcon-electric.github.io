@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тарасенко Илья Иванович — ELCON</title>
+  <meta name="description" content="Тарасенко Илья Иванович, индивидуальный предприниматель. Электромонтаж, освещение, поставка и монтаж, СКУД, видеонаблюдение, слаботочные системы.">
+
+  <meta property="og:title" content="Тарасенко Илья Иванович — ELCON">
+  <meta property="og:description" content="Электромонтаж, освещение, поставка и монтаж инженерных систем.">
+  <meta property="og:type" content="website">
+
+  <style>
+    :root {
+      --navy-950: #020817;
+      --navy-900: #061426;
+      --navy-850: #081b33;
+      --navy-800: #0b2447;
+      --navy-700: #123a63;
+
+      --orange-500: #f97316;
+      --orange-400: #fb923c;
+      --orange-300: #fdba74;
+      --orange-200: #fed7aa;
+
+      --text-main: #f8fafc;
+      --text-soft: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --line: rgba(255,255,255,.12);
+      --glass: rgba(255,255,255,.075);
+      --glass-strong: rgba(255,255,255,.12);
+
+      --shadow: 0 26px 90px rgba(0,0,0,.42);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(249,115,22,.30), transparent 28%),
+        radial-gradient(circle at 88% 8%, rgba(18,58,99,.85), transparent 34%),
+        radial-gradient(circle at 50% 100%, rgba(249,115,22,.11), transparent 30%),
+        linear-gradient(145deg, var(--navy-950), var(--navy-900) 52%, #030712);
+      padding: 16px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .18;
+      background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent 72%);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 570px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(251,146,60,.26);
+      background:
+        linear-gradient(145deg, rgba(8,27,51,.94), rgba(2,8,23,.97)),
+        radial-gradient(circle at 10% 10%, rgba(249,115,22,.34), transparent 33%);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      right: -85px;
+      top: -80px;
+      width: 230px;
+      height: 230px;
+      border-radius: 999px;
+      background: rgba(249,115,22,.20);
+      filter: blur(2px);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: -120px;
+      bottom: -120px;
+      width: 260px;
+      height: 260px;
+      border-radius: 999px;
+      background: rgba(18,58,99,.75);
+      filter: blur(8px);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      padding: 28px 22px 22px;
+    }
+
+    .top-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .logo {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, var(--orange-300), var(--orange-500));
+      color: #111827;
+      font-size: 19px;
+      font-weight: 950;
+      letter-spacing: .08em;
+      box-shadow:
+        0 16px 34px rgba(249,115,22,.26),
+        inset 0 1px 0 rgba(255,255,255,.48);
+    }
+
+    .logo::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 15px;
+      border: 1px solid rgba(17,24,39,.28);
+    }
+
+    .brand-text {
+      display: grid;
+      gap: 3px;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      line-height: 1;
+      font-weight: 950;
+      letter-spacing: .10em;
+    }
+
+    .brand-sub {
+      color: var(--orange-200);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: rgba(249,115,22,.12);
+      border: 1px solid rgba(249,115,22,.34);
+      color: var(--orange-200);
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--orange-400);
+      box-shadow: 0 0 0 5px rgba(249,115,22,.12);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 420px;
+      font-size: 32px;
+      line-height: 1.09;
+      letter-spacing: -.035em;
+    }
+
+    .role {
+      margin-top: 10px;
+      color: var(--orange-300);
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .lead {
+      margin: 17px 0 0;
+      color: var(--text-soft);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 21px 0 0;
+    }
+
+    .chip {
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid var(--line);
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 23px;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      border: 0;
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      text-decoration: none;
+      font-size: 15px;
+      line-height: 1.2;
+      font-weight: 950;
+      cursor: pointer;
+      transition: transform .12s ease, filter .12s ease, border-color .12s ease;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(.985);
+    }
+
+    .btn-primary {
+      background: linear-gradient(145deg, var(--orange-300), var(--orange-500));
+      color: #111827;
+      box-shadow: 0 16px 32px rgba(249,115,22,.25);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.04);
+    }
+
+    .btn-dark {
+      color: #ffffff;
+      background: rgba(255,255,255,.085);
+      border: 1px solid rgba(255,255,255,.13);
+    }
+
+    .btn-dark:hover {
+      border-color: rgba(251,146,60,.45);
+    }
+
+    .btn-outline {
+      color: var(--orange-200);
+      background: rgba(249,115,22,.10);
+      border: 1px solid rgba(249,115,22,.30);
+    }
+
+    .btn-navy {
+      color: #ffffff;
+      background: linear-gradient(145deg, var(--navy-800), var(--navy-900));
+      border: 1px solid rgba(255,255,255,.11);
+    }
+
+    .section {
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, rgba(8,27,51,.92), rgba(3,12,28,.96));
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 16px 54px rgba(0,0,0,.25);
+      margin-bottom: 16px;
+    }
+
+    .section-inner {
+      padding: 22px;
+    }
+
+    .section h2 {
+      margin: 0 0 13px;
+      font-size: 22px;
+      letter-spacing: -.02em;
+    }
+
+    .section-title-line {
+      width: 54px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--orange-500), var(--orange-300));
+      margin-bottom: 16px;
+    }
+
+    .muted {
+      color: var(--text-soft);
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .service {
+      min-height: 88px;
+      display: grid;
+      align-content: start;
+      gap: 9px;
+      padding: 14px;
+      border-radius: 20px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.095), rgba(255,255,255,.045));
+      border: 1px solid rgba(255,255,255,.11);
+    }
+
+    .service-icon {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(249,115,22,.15);
+      color: var(--orange-300);
+      font-size: 18px;
+    }
+
+    .service-name {
+      color: #ffffff;
+      font-size: 14px;
+      line-height: 1.28;
+      font-weight: 950;
+    }
+
+    .service-sub {
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 11px;
+      margin-top: 14px;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 10px;
+      padding: 13px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.065);
+      border: 1px solid rgba(255,255,255,.10);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .info-row strong {
+      color: var(--orange-200);
+    }
+
+    .info-row span,
+    .info-row a {
+      color: #e2e8f0;
+      text-decoration-color: rgba(249,115,22,.55);
+      text-underline-offset: 3px;
+    }
+
+    .form-header {
+      background:
+        radial-gradient(circle at 0 0, rgba(249,115,22,.24), transparent 34%),
+        linear-gradient(145deg, var(--navy-800), var(--navy-900));
+      color: #ffffff;
+      padding: 22px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+    }
+
+    .form-header h2 {
+      margin: 0;
+      font-size: 23px;
+    }
+
+    .form-header p {
+      color: var(--text-soft);
+      margin: 8px 0 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    form {
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+      background: rgba(2,8,23,.20);
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: #f8fafc;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 16px;
+      padding: 13px 14px;
+      font: inherit;
+      background: rgba(255,255,255,.08);
+      color: #ffffff;
+      outline: none;
+    }
+
+    select option {
+      background: #0b2447;
+      color: #ffffff;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(203,213,225,.72);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: rgba(249,115,22,.88);
+      box-shadow: 0 0 0 3px rgba(249,115,22,.16);
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .notice {
+      display: none;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(249,115,22,.13);
+      border: 1px solid rgba(249,115,22,.32);
+      color: var(--orange-200);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .note {
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .footer {
+      color: var(--text-muted);
+      text-align: center;
+      padding: 12px 10px 22px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 460px) {
+      body {
+        padding: 10px;
+      }
+
+      .hero {
+        border-radius: 30px;
+      }
+
+      .hero-inner,
+      .section-inner,
+      form,
+      .form-header {
+        padding: 20px;
+      }
+
+      .grid-two,
+      .services {
+        grid-template-columns: 1fr;
+      }
+
+      .top-line {
+        align-items: flex-start;
+      }
+
+      .status {
+        display: none;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .info-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <main class="hero">
+      <div class="hero-inner">
+        <div class="top-line">
+          <div class="brand">
+            <div class="logo">ELC</div>
+            <div class="brand-text">
+              <div class="brand-name">ELCON</div>
+              <div class="brand-sub">электромонтаж / инженерные системы</div>
+            </div>
+          </div>
+
+          <div class="status">
+            <span class="status-dot"></span>
+            <span>на связи</span>
+          </div>
+        </div>
+
+        <h1>Тарасенко Илья Иванович</h1>
+        <div class="role">Индивидуальный предприниматель</div>
+
+        <p class="lead">
+          Электромонтаж, освещение, поставка и монтаж инженерных систем
+          для коммерческих и промышленных объектов. Работаю с офисами,
+          складами, производствами, бизнес-центрами и коммерческими помещениями.
+        </p>
+
+        <div class="chips">
+          <div class="chip">Москва</div>
+          <div class="chip">Челябинск</div>
+          <div class="chip">Регионы по договорённости</div>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="tel:+79823633148">Позвонить: 8-982-363-3148</a>
+
+          <div class="grid-two">
+            <a class="btn btn-dark" href="https://t.me/Ilja774" target="_blank" rel="noopener">Telegram @Ilja774</a>
+            <a class="btn btn-dark" href="mailto:elektromontazhchel@gmail.com">Почта</a>
+          </div>
+
+          <div class="grid-two">
+            <a class="btn btn-outline" href="./tarasenko-ilya.vcf" target="_blank" rel="noopener" type="text/vcard">Сохранить контакт</a>
+            <button class="btn btn-navy" type="button" onclick="shareCard()">Поделиться визиткой</button>
+          </div>
+
+          <a class="btn btn-outline" href="#request">Оставить заявку</a>
+        </div>
+      </div>
+    </main>
+
+    <section class="section">
+      <div class="section-inner">
+        <h2>Основные направления</h2>
+        <div class="section-title-line"></div>
+
+        <p class="muted">
+          Можно обратиться для предварительной оценки, расчёта сметы, поставки материалов,
+          монтажа и сдачи работ.
+        </p>
+
+        <div class="services">
+          <div class="service">
+            <div class="service-icon">⚡</div>
+            <div class="service-name">Электромонтаж</div>
+            <div class="service-sub">офисы, склады, БЦ, производства</div>
+          </div>
+
+          <div class="service">
+            <div class="service-icon">💡</div>
+            <div class="service-name">Освещение</div>
+            <div class="service-sub">внутреннее, рабочее, коммерческое</div>
+          </div>
+
+          <div class="service">
+            <div class="service-icon">📦</div>
+            <div class="service-name">Поставка и монтаж</div>
+            <div class="service-sub">материалы, оборудование, монтаж</div>
+          </div>
+
+          <div class="service">
+            <div class="service-icon">🔐</div>
+            <div class="service-name">СКУД</div>
+            <div class="service-sub">доступ, двери, контроллеры</div>
+          </div>
+
+          <div class="service">
+            <div class="service-icon">🎥</div>
+            <div class="service-name">Видеонаблюдение</div>
+            <div class="service-sub">камеры, трассы, подключение</div>
+          </div>
+
+          <div class="service">
+            <div class="service-icon">🧩</div>
+            <div class="service-name">Слаботочные системы</div>
+            <div class="service-sub">СКС, СОТС, ССОИ, трассы</div>
+          </div>
+
+          <div class="service">
+            <div class="service-icon">🛠</div>
+            <div class="service-name">Кабельные трассы</div>
+            <div class="service-sub">лотки, короба, прокладка кабеля</div>
+          </div>
+
+          <div class="service">
+            <div class="service-icon">🧰</div>
+            <div class="service-name">Щиты / оборудование</div>
+            <div class="service-sub">монтаж, подключение, сдача</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-inner">
+        <h2>Контакты</h2>
+        <div class="section-title-line"></div>
+
+        <div class="info-list">
+          <div class="info-row">
+            <strong>Телефон</strong>
+            <a href="tel:+79823633148">8-982-363-3148</a>
+          </div>
+
+          <div class="info-row">
+            <strong>Telegram</strong>
+            <a href="https://t.me/Ilja774" target="_blank" rel="noopener">@Ilja774</a>
+          </div>
+
+          <div class="info-row">
+            <strong>Почта</strong>
+            <a href="mailto:elektromontazhchel@gmail.com">elektromontazhchel@gmail.com</a>
+          </div>
+
+          <div class="info-row">
+            <strong>Формат</strong>
+            <span>Предварительная оценка, выезд, смета, поставка, монтаж, сдача работ.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="request">
+      <div class="form-header">
+        <h2>Оставить заявку</h2>
+        <p>
+          Заполните короткий опросник. Сайт сформирует готовое письмо с описанием задачи.
+          Позже подключим отправку в Telegram или таблицу заявок.
+        </p>
+      </div>
+
+      <form id="leadForm">
+        <label>
+          Кто вы?
+          <select id="role">
+            <option value="">Выберите вариант</option>
+            <option>Собственник</option>
+            <option>Проектировщик</option>
+            <option>Менеджер</option>
+            <option>Генподрядчик</option>
+            <option>Представитель заказчика</option>
+            <option>Другое</option>
+          </select>
+        </label>
+
+        <label>
+          Что за объект?
+          <select id="objectType">
+            <option value="">Выберите объект</option>
+            <option>Склад</option>
+            <option>Офис</option>
+            <option>Производство</option>
+            <option>Бизнес-центр</option>
+            <option>Коммерческое помещение</option>
+            <option>Магазин / торговое помещение</option>
+            <option>Общепит</option>
+            <option>Другое</option>
+          </select>
+        </label>
+
+        <label>
+          Есть ли РД / проектная документация?
+          <select id="rd">
+            <option value="">Выберите вариант</option>
+            <option>Да, есть РД</option>
+            <option>Есть частично</option>
+            <option>Нет, нужно помочь с оценкой</option>
+            <option>Пока неизвестно</option>
+          </select>
+        </label>
+
+        <label>
+          Вид работ
+          <select id="workType">
+            <option value="">Выберите работы</option>
+            <option>Электромонтаж</option>
+            <option>Освещение</option>
+            <option>Поставка и монтаж</option>
+            <option>СКУД</option>
+            <option>Видеонаблюдение</option>
+            <option>Слаботочные системы</option>
+            <option>Кабельные трассы</option>
+            <option>Щиты / оборудование</option>
+            <option>Комплекс работ</option>
+          </select>
+        </label>
+
+        <label>
+          Город / район
+          <input id="location" type="text" placeholder="Например: Москва, СЗАО / Красногорск / Челябинск">
+        </label>
+
+        <label>
+          Площадь / объём помещения
+          <input id="area" type="text" placeholder="Например: офис 300 м², склад 1500 м², 2 этажа">
+        </label>
+
+        <label>
+          Сроки
+          <input id="deadline" type="text" placeholder="Когда нужно начать / закончить работы">
+        </label>
+
+        <label>
+          Ваше имя и телефон
+          <input id="clientContact" type="text" placeholder="Имя, телефон, Telegram">
+        </label>
+
+        <label>
+          Комментарий
+          <textarea id="comment" placeholder="Кратко опишите задачу, что нужно посчитать или выполнить"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="button" onclick="sendRequestByEmail()">Отправить заявку на почту</button>
+          <button class="btn btn-navy" type="button" onclick="copyRequest()">Скопировать заявку</button>
+        </div>
+
+        <div class="notice" id="statusBox">
+          Готово. Текст заявки скопирован.
+        </div>
+
+        <div class="note">
+          Сейчас форма работает без сервера: она формирует текст заявки и открывает почтовое приложение.
+          Это надёжно для бесплатной версии сайта.
+        </div>
+      </form>
+    </section>
+
+    <div class="footer">
+      Личная QR-визитка ELCON · звонок · Telegram · почта · контакт · заявка
+    </div>
+  </div>
+
+  <script>
+    function buildRequestText() {
+      const role = document.getElementById('role').value || 'Не указано';
+      const objectType = document.getElementById('objectType').value || 'Не указано';
+      const rd = document.getElementById('rd').value || 'Не указано';
+      const workType = document.getElementById('workType').value || 'Не указано';
+      const location = document.getElementById('location').value || 'Не указано';
+      const area = document.getElementById('area').value || 'Не указано';
+      const deadline = document.getElementById('deadline').value || 'Не указано';
+      const clientContact = document.getElementById('clientContact').value || 'Не указано';
+      const comment = document.getElementById('comment').value || 'Не указано';
+
+      return [
+        'Заявка с онлайн-визитки ELCON',
+        '',
+        'Кто обращается: ' + role,
+        'Объект: ' + objectType,
+        'РД / документация: ' + rd,
+        'Вид работ: ' + workType,
+        'Город / район: ' + location,
+        'Площадь / объём: ' + area,
+        'Сроки: ' + deadline,
+        'Контакт клиента: ' + clientContact,
+        '',
+        'Комментарий:',
+        comment
+      ].join('\n');
+    }
+
+    function sendRequestByEmail() {
+      const subject = encodeURIComponent('Заявка с онлайн-визитки ELCON');
+      const body = encodeURIComponent(buildRequestText());
+      window.location.href = 'mailto:elektromontazhchel@gmail.com?subject=' + subject + '&body=' + body;
+    }
+
+    function copyRequest() {
+      const text = buildRequestText();
+      navigator.clipboard.writeText(text).then(function() {
+        const statusBox = document.getElementById('statusBox');
+        statusBox.style.display = 'block';
+        statusBox.textContent = 'Готово. Текст заявки скопирован.';
+      });
+    }
+
+    function shareCard() {
+      const shareData = {
+        title: 'Тарасенко Илья Иванович — ELCON',
+        text: 'Электромонтаж, освещение, поставка и монтаж, СКУД, видеонаблюдение, слаботочные системы.',
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        navigator.share(shareData);
+      } else {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+          alert('Ссылка на визитку скопирована');
+        });
+      }
+    }
+  </script>
+</body>
+</html>

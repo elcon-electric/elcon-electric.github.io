@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N;CHARSET=UTF-8:Тарасенко;Илья;Иванович;;
+FN;CHARSET=UTF-8:Тарасенко Илья Иванович
+ORG;CHARSET=UTF-8:ELCON
+TITLE;CHARSET=UTF-8:Индивидуальный предприниматель
+TEL;TYPE=CELL,VOICE:+79823633148
+EMAIL;TYPE=INTERNET:elektromontazhchel@gmail.com
+URL;TYPE=Telegram:https://t.me/Ilja774
+NOTE;CHARSET=UTF-8:Электромонтаж, освещение, поставка и монтаж, СКУД, видеонаблюдение, слаботочные системы, кабельные трассы, щиты.
+END:VCARD
